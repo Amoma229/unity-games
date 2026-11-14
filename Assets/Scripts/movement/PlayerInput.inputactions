@@ -13,16 +13,18 @@
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": true
+                    "initialStateCheck": true,
+                    "priority": 0
                 },
                 {
                     "name": "Sprint",
                     "type": "Button",
-                    "id": "622cccf6-55e8-491a-afe0-30936241d8b4",
+                    "id": "7c4f9fb2-925b-48ad-8928-f4945fdd7e92",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": false
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -83,8 +85,8 @@
                 },
                 {
                     "name": "",
-                    "id": "f322ce48-f06a-47b4-a5b3-64873ad58144",
-                    "path": "<Keyboard>/shift",
+                    "id": "8483ee70-427c-450a-bc8a-c08fb1965814",
+                    "path": "<Keyboard>/leftShift",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

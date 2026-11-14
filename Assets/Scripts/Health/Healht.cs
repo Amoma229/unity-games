@@ -5,9 +5,15 @@ public class Healht : MonoBehaviour
 {
 
     [SerializeField] Slider healhtSlider;
-    [SerializeField] float maxHealth  = 100f;
+    [SerializeField] float maxHealth = 100f;
+    Animator animator;
+    [SerializeField] Movement movement;
 
-    float currenHealh; 
+
+
+    float currenHealh;
+    bool IsDead = false;
+
 
 
     void Start()
@@ -19,12 +25,17 @@ public class Healht : MonoBehaviour
 
         UpdateHUD();
 
-        
+        animator = GetComponent<Animator>();
+
     }
-   public void TakeDamege(float damege)
+    public void TakeDamege(float damege)
     {
+        if (IsDead) return;
         currenHealh -= damege;
         UpdateHUD();
+        if (currenHealh < 0) {
+            Die();
+        }
     }
     public void addHeal(float heal)
     {
@@ -34,12 +45,20 @@ public class Healht : MonoBehaviour
 
     void Update()
     {
-        
+
     }
 
 
     void UpdateHUD()
     {
         healhtSlider.value = currenHealh;
+    }
+
+    void Die()
+    {
+        IsDead = true;
+        Debug.Log("player is dead");
+        animator.SetBool("IsDead", true);
+        movement.enabled = false;
     }
 }
