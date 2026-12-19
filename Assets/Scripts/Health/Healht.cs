@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class Healht : MonoBehaviour
@@ -15,6 +16,8 @@ public class Healht : MonoBehaviour
     bool IsDead = false;
 
 
+    [SerializeField] GameObject fonPanel;
+
 
     void Start()
     {
@@ -26,6 +29,7 @@ public class Healht : MonoBehaviour
         UpdateHUD();
 
         animator = GetComponent<Animator>();
+        fonPanel.SetActive(false);
 
     }
     public void TakeDamege(float damege)
@@ -60,5 +64,19 @@ public class Healht : MonoBehaviour
         Debug.Log("player is dead");
         animator.SetBool("IsDead", true);
         movement.enabled = false;
+        fonPanel.SetActive(true);
     }
+    public void GameRestart() 
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+    public void GameExit()
+    {
+        Application.Quit();
+
+
+
+
+    }
+
 }

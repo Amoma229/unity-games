@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Damege : MonoBehaviour
 {
-    [SerializeField] float damege = 30f;
+    [SerializeField] float damege = 25f;
 
     private void OnTriggerEnter(Collider other)
     {
