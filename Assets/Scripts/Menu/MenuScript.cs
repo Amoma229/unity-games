@@ -26,8 +26,8 @@ public class MenuScript : MonoBehaviour
     {
         Application.Quit();
     }
-
     
+
     void Update()
     {
         

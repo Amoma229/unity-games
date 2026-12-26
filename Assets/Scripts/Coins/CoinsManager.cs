@@ -7,20 +7,39 @@ public class CoinsManager : MonoBehaviour
     [SerializeField] private TMP_Text coinsCounter;
     private int coinsCount = 0;
     private Coin[] allCoins;
+    [SerializeField] private TMP_Text questText;
+    [SerializeField] private GameObject portal;
+
+
+
     void Start()
     {
         allCoins = FindObjectsByType<Coin>(FindObjectsSortMode.None);
         coinsCount = allCoins.Length;
         UpdateCoins();
+        questText.text = "Собери все монетки";
+        portal.SetActive(false);
+        UpdateCoins();
     }
 
-   
+
     public void addCoins()
     {
         coins = coins + 1;
         UpdateCoins();
-    }
+        if (coins >= coinsCount) 
+        {
+            ChangeTextQuest();
+        
+        }
 
+    }
+    public void ChangeTextQuest()
+    {
+        questText.text = "Ты собрал все монетки, \n иди к порталу";
+        portal.SetActive(true);
+
+    }
     public void UpdateCoins()
     {
         coinsCounter.text = coins + "/" + coinsCount;
